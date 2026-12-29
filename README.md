@@ -1,6 +1,6 @@
 # Tarot · Baraja Española
 
-Aplicación web estática modular para lecturas simbólicas con la baraja española de 40 cartas.
+Aplicación web estática modular para lecturas simbólicas con una baraja española de 40 cartas.
 
 ## Arquitectura
 
@@ -8,12 +8,12 @@ Aplicación web estática modular para lecturas simbólicas con la baraja españ
 Tarott-web/
 ├── index.html
 ├── assets/
-│   └── css/
-│       └── main.css
+│   ├── cards/          # 39 caras optimizadas + reverso; As de Bastos SVG recreado
+│   └── css/main.css
 ├── src/
 │   ├── app.js
 │   └── data.js
-└── README.md
+└── .github/workflows/generate-cards.yml
 ```
 
 ## Funciones
@@ -23,7 +23,14 @@ Tarott-web/
 - Cartas invertidas opcionales.
 - Revelado individual o completo.
 - Interpretación por posición y síntesis.
+- Imágenes individuales WebP para las cartas y reverso.
 - Diseño adaptable a móviles y escritorio.
+
+## Recursos gráficos
+
+Las cartas visibles proceden de la lámina «Cartas Tatú con 1 de bastos dado vuelta» de Wikimedia Commons, publicada bajo licencia CC0 1.0. El As de Bastos no aparece como cara en esa lámina: el primer espacio de la fila de Bastos muestra el reverso. Por eso `assets/cards/bastos_01.svg` es una ilustración vectorial recreada para completar la baraja y no debe confundirse con el original Tatú.
+
+El flujo `.github/workflows/generate-cards.yml` descarga la lámina CC0, recorta las cartas y genera recursos WebP optimizados.
 
 ## Ejecución local
 
