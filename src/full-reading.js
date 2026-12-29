@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 const cards = suits.flatMap(s => ranks.map(([rank,num],i)=>({suit:s,rank,num,meaning:meanings[s.name][i],key:s.name+"-"+num})));
 let mode="personal", chosen=[], pack=[], cutDone=false, laid=false;
 const cardLabel = c => c.rank+" de "+c.suit.name;
-function personCards(){return cards.filter(c=>[10,11,12].includes(c.num))}
+function personCards(){return cards.filter(c=>["Sota","Caballo","Rey"].includes(c.rank))}
 function renderPersonChoices(){
  const figures=personCards();
  for(const [id,selectedId] of [["selfChoices","fullSelf"],["otherChoices","fullOther"]]){
@@ -113,4 +113,4 @@ function readSpread(){
  html+="<p class='full-note'>Lectura simbólica inspirada en la cartomancia tradicional española. No predice hechos con certeza ni permite identificar enemigos, confirmar envidias o conocer pensamientos privados. Contrasta cualquier preocupación con hechos y conversaciones reales.</p>";
  $("fullReading").innerHTML=html;
 }
-init();
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",init,{once:true});}else{init();}
