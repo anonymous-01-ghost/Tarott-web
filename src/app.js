@@ -43,6 +43,13 @@ function buildSynthesis(){
  Bastos:'La situación pide movimiento, iniciativa y constancia. Hay energía para actuar, pero hace falta ordenar los pasos y no precipitarse.'
  }[dominant];
  if(second&&second[1]===ordered[0][1]) narrative+=' También aparece con la misma fuerza el tema de '+suits.find(s=>s.name===second[0]).domain+', por lo que ambos asuntos están relacionados.';
+ const has=s=>picked.some(c=>c.suit.name===s);
+ if(has('Copas')&&has('Espadas')) narrative+=' La combinación de Copas y Espadas une sentimientos con tensión o dudas: hay algo emocional que necesita una conversación sincera y límites claros.';
+ if(has('Oros')&&has('Bastos')) narrative+=' Oros junto a Bastos relaciona el esfuerzo con resultados materiales: un proyecto puede avanzar si se organiza y se sostiene con trabajo realista.';
+ if(has('Copas')&&has('Oros')) narrative+=' Copas y Oros acercan la vida afectiva a la seguridad y los compromisos: los gestos deben acompañarse de hechos y responsabilidad.';
+ if(has('Espadas')&&has('Bastos')) narrative+=' Espadas con Bastos habla de decisiones bajo presión: conviene pensar antes de actuar y evitar discusiones impulsivas.';
+ if(has('Oros')&&has('Espadas')) narrative+=' Oros y Espadas señalan que una decisión práctica exige revisar información, acuerdos o cuentas con cuidado.';
+ if(has('Copas')&&has('Bastos')) narrative+=' Copas y Bastos combinan emoción e iniciativa: un acercamiento puede darse, pero necesita acciones coherentes y no solo palabras.';
  if(aces) narrative+=' La presencia de '+aces+(aces===1?' As':' Ases')+' marca un inicio, una noticia o una decisión que puede abrir una etapa distinta.';
  if(court) narrative+=' Las figuras indican que una o varias personas pueden tener un papel importante, o que será necesario actuar con madurez y responsabilidad.';
  if(reversed) narrative+=' Las cartas invertidas muestran aspectos trabados o poco claros; antes de sacar conclusiones, conviene revisar qué falta hablar o resolver.';
