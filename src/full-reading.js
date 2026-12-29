@@ -27,7 +27,7 @@ function shufflePack(){
  const self=$("fullSelf").value, other=$("fullOther").value;
  if(mode==="relationship"&&self===other){$("fullStatus").textContent="Selecciona dos cartas diferentes para representar a cada persona.";return}
  chosen=[self];if(mode==="relationship")chosen.push(other);
- pack=[...cards].sort(()=>Math.random()-.5);
+ pack=[...cards];\n for(let i=pack.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[pack[i],pack[k]]=[pack[k],pack[i]];}
  // Keep selected significators in the shuffled pack; their positions are revealed after the cut.
  $("fullShuffle").disabled=true;$("fullCut").disabled=false;$("fullStatus").textContent="Mazo mezclado. Ahora realiza el corte.";
 }
@@ -73,7 +73,16 @@ function readSpread(){
  const suitsCount={};pack.forEach(c=>suitsCount[c.suit.name]=(suitsCount[c.suit.name]||0)+1);
  const dominant=Object.entries(suitsCount).sort((a,b)=>b[1]-a[1])[0][0];
  const topics={Oros:"dinero, trabajo, bienes y estabilidad",Copas:"amor, familia, vínculos y emociones",Espadas:"preocupaciones, desacuerdos, decisiones y límites",Bastos:"esfuerzo, proyectos, actividad y cambios"};
- html+="<article><h3>Panorama general de las 40 cartas</h3><p>El palo más repetido es "+dominant+": "+topics[dominant]+". En una lectura personal, este tema toma protagonismo. Observa también las cartas que rodean a la carta del consultante para explorar apoyos, dificultades y posibles caminos de solución.</p></article>";
+ const focus=$("fullTopic").value;
+ const focusText={
+ general:"La lectura general observa cómo se conectan los asuntos afectivos, materiales, laborales y personales.",
+ relacion:"En el plano afectivo, las cartas invitan a observar reciprocidad, comunicación, confianza y límites. No permiten afirmar si la pareja piensa en otra persona ni conocer sus intenciones privadas.",
+ dinero:"En dinero y trabajo, revisa oportunidades, estabilidad, compromisos y decisiones prácticas. Las cartas sirven como reflexión, no como garantía económica.",
+ problemas:"Para los problemas, identifica qué situación necesita atención, qué apoyo está disponible y qué paso concreto podría ayudar a resolverla.",
+ entorno:"En el entorno, las figuras y cartas próximas pueden representar distintos papeles sociales. No identifican enemigos ni prueban envidia o malas intenciones.",
+ futuro:"Como tendencia futura, la lectura sugiere escenarios simbólicos condicionados por las decisiones y circunstancias actuales; no es un destino fijo."
+ }[focus]||"";
+ html+="<article><h3>Panorama general de las 40 cartas</h3><p>El palo más repetido es "+dominant+": "+topics[dominant]+". "+focusText+" Observa también las cartas que rodean a la carta del consultante para explorar apoyos, dificultades y posibles caminos de solución.</p></article>";
  html+="<p class='full-note'>Lectura simbólica inspirada en la cartomancia tradicional española. No predice hechos con certeza ni permite identificar enemigos, confirmar envidias o conocer pensamientos privados. Contrasta cualquier preocupación con hechos y conversaciones reales.</p>";
  $("fullReading").innerHTML=html;
 }
