@@ -2,17 +2,31 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#160910"><meta name="description" content="Lectura interactiva de la Baraja Española de 40 cartas. Tiradas de una, tres, cinco y siete cartas.">
+<meta name="theme-color" content="#160910"><meta name="description" content="Lectura interactiva de la Baraja Española de 40 cartas: tiradas y lectura completa en mesa.">
 <title>Oráculo de la Baraja Española</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/main.css?v=20261229-2"></head>
+<link rel="stylesheet" href="/assets/css/main.css?v=20261229-3"></head>
 <body><main>
-<header><span class="eyebrow">✦ Baraja Española · 40 cartas ✦</span><h1>Oráculo de la Baraja Española</h1><p>Elige una tirada, mezcla los cuatro palos tradicionales —Oros, Copas, Espadas y Bastos— y selecciona tus cartas para descubrir una interpretación simbólica.</p></header>
-<section class="panel"><p class="muted" style="text-align:center">1. Selecciona el tipo de tirada</p><div class="choices" id="choices">
-<button class="choice" data-n="1">1 Carta <small>Rápida · Consejo del día</small></button><button class="choice active" data-n="3">3 Cartas <small>Clásica · Pasado, presente y futuro</small></button><button class="choice" data-n="5">5 Cartas <small>La Cruz · Situación y resultado</small></button><button class="choice" data-n="7">7 Cartas <small>Profunda · Lectura ampliada</small></button></div></section>
+<header><span class="eyebrow">✦ Baraja Española · 40 cartas ✦</span><h1>Oráculo de la Baraja Española</h1><p>Lecturas tradicionales con los cuatro palos: Oros, Copas, Espadas y Bastos. Elige una tirada breve o realiza una lectura completa de mesa.</p></header>
+<section class="panel"><p class="muted" style="text-align:center">Tiradas breves</p><div class="choices" id="choices">
+<button class="choice" data-n="1">1 Carta <small>Consejo del día</small></button><button class="choice active" data-n="3">3 Cartas <small>Pasado, presente y tendencia</small></button><button class="choice" data-n="5">5 Cartas <small>Situación y resultado</small></button><button class="choice" data-n="7">7 Cartas <small>Lectura ampliada</small></button></div></section>
 <section class="panel"><div style="text-align:center"><strong class="gold" id="status">Listo para barajar</strong><p class="muted" id="hint">Pulsa Barajar mazo para mezclar las 40 cartas.</p><label class="muted"><input id="reversed" type="checkbox" checked> Permitir cartas invertidas</label></div><div class="actions" style="margin-top:15px"><button class="btn primary" id="shuffle">✦ Barajar mazo</button><button class="btn" id="reveal" disabled>Abrir todas</button><button class="btn" id="reset">Nueva tirada</button></div><div class="deck" id="deck"></div><p class="muted" id="progress" style="text-align:center">Escoge 3 cartas: 0 / 3</p></section>
 <section class="panel hidden" id="tablePanel"><h2 class="gold" style="font:600 20px Cinzel,serif;text-align:center">Tu mesa de tirada</h2><div class="table" id="table"></div></section>
 <section class="panel hidden" id="readingPanel"><h2 class="gold" style="font:600 20px Cinzel,serif">Desglose de la tirada</h2><div class="reading" id="reading"></div><div id="summary" class="muted" style="margin-top:18px;line-height:1.7"></div></section>
+<section class="panel full-panel" id="fullReadingPanel">
+<div class="full-heading"><span class="eyebrow">✦ Método de la mesa completa ✦</span><h2>Lectura de las 40 cartas</h2><p>Elige la carta que te representa. Si consultas por una relación, elige también la carta de la otra persona. Después se baraja, se corta y se extiende toda la baraja en filas.</p></div>
+<div class="full-modes"><button class="choice active" data-full-mode="personal">Lectura personal</button><button class="choice" data-full-mode="relationship">Pareja u otra persona</button></div>
+<div class="full-form">
+<label>Tu carta (consultante)<select id="fullSelf"></select></label>
+<label id="otherPicker" class="hidden">Carta de la otra persona<select id="fullOther"></select></label>
+<label>Enfoque de la lectura<select id="fullTopic"><option value="general">Lectura general</option><option value="relacion">Amor y relaciones</option><option value="dinero">Dinero y trabajo</option><option value="problemas">Problemas y soluciones</option><option value="entorno">Personas del entorno</option><option value="futuro">Camino y futuro</option></select></label>
+</div>
+<p class="muted" id="fullStatus">Elige las cartas que representan a las personas y baraja.</p>
+<div class="actions"><button class="btn primary" id="fullShuffle">✦ Barajar las 40 cartas</button><button class="btn" id="fullCut" disabled>Cortar el mazo</button><button class="btn" id="fullLay" disabled>Extender en la mesa</button><button class="btn" id="fullReset">Reiniciar lectura</button></div>
+<div class="full-spread-wrap"><div id="fullSpread" class="full-spread"></div></div>
+<div id="fullReading" class="full-reading"></div>
+</section>
 <footer>La cartomancia con Baraja Española se ofrece con fines de reflexión simbólica y entretenimiento.</footer>
 </main>
-<script type="module" src="/src/app.js?v=20261229-2"></script></body></html>
+<script type="module" src="/src/app.js?v=20261229-3"></script>
+<script type="module" src="/src/full-reading.js?v=20261229-1"></script></body></html>
