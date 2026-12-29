@@ -1,0 +1,50 @@
+name: Build Spanish deck card assets
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/generate-cards.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download and split the 40-card Tatú sheet
+        run: |
+          python -m pip install pillow requests
+          python - <<'PY'
+          from PIL import Image
+          from io import BytesIO
+          import requests, os
+          url = "https://upload.wikimedia.org/wikipedia/commons/c/ca/Cartas_Tat%C3%BA_con_1_de_bastos_dado_vuelta.png"
+          response = requests.get(url, headers={"User-Agent":"Tarott-web/1.0 (card asset preparation)"}, timeout=60)
+          response.raise_for_status()
+          image = Image.open(BytesIO(response.content)).convert("RGB")
+          w,h = image.size
+          os.makedirs("assets/cards", exist_ok=True)
+          rows = ["espadas","copas","oros","bastos"]
+          ranks = ["01","02","03","04","05","06","07","10","11","12"]
+          for ri,suit in enumerate(rows):
+              for ci,rank in enumerate(ranks):
+                  left = round(ci*w/10); right = round((ci+1)*w/10)
+                  top = round(ri*h/4); bottom = round((ri+1)*h/4)
+                  # Slight inset removes neighboring card edges while retaining the printed border.
+                  dx = round((right-left)*0.018); dy = round((bottom-top)*0.012)
+                  card = image.crop((left+dx,top+dy,right-dx,bottom-dy))
+                  if suit == "bastos" and rank == "01":
+                      card.save("assets/cards/reverso.webp", "WEBP", quality=78, method=6)
+                      continue
+                  card.save(f"assets/cards/{suit}_{rank}.webp", "WEBP", quality=78, method=6)
+          PY
+      - name: Commit generated card images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/cards
+          git commit -m "Add optimized Spanish deck card images" || echo "No asset changes"
+          git push
