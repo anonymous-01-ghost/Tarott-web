@@ -5,6 +5,17 @@ const cards = suits.flatMap(s => ranks.map(([rank,num],i)=>({suit:s,rank,num,mea
 let mode="personal", chosen=[], pack=[], cutDone=false, laid=false;
 const cardLabel = c => c.rank+" de "+c.suit.name;
 function options(){return cards.map(c=>'<option value="'+c.key+'">'+cardLabel(c)+'</option>').join("")}
+function cardImage(c){
+ const suit={Oros:"oros",Copas:"copas",Espadas:"espadas",Bastos:"bastos"}[c.suit.name];
+ return "./assets/cards/"+suit+"_"+String(c.num).padStart(2,"0")+(c.suit.name==="Bastos"&&c.num===1?".svg":".webp");
+}
+function updatePreview(id){
+ const c=cards.find(x=>x.key===$(id).value); if(!c)return;
+ const prefix=id==="fullSelf"?"self":"other";
+ const img=$(prefix+"PreviewImage"); img.src=cardImage(c); img.alt=cardLabel(c);
+ $(prefix+"PreviewName").textContent=cardLabel(c);
+}
+
 function init(){
  $("fullSelf").innerHTML=options(); $("fullOther").innerHTML=options();
  $("fullSelf").value="Copas-1"; $("fullOther").value="Copas-12";
@@ -15,12 +26,12 @@ function init(){
    $("fullTopic").value=mode==="relationship"?"relacion":"general";
    reset();
  }));
- $("fullTopic").value="general";
+ $("fullTopic").value="general";\n updatePreview("fullSelf"); updatePreview("fullOther");
  $("fullShuffle").onclick=shufflePack;
  $("fullCut").onclick=cutPack;
  $("fullLay").onclick=layPack;
  $("fullReset").onclick=reset;
- $("fullSelf").onchange=reset; $("fullOther").onchange=reset;
+ $("fullSelf").onchange=()=>{updatePreview("fullSelf");reset()};\n $("fullOther").onchange=()=>{updatePreview("fullOther");reset()};
 }
 function reset(){pack=[];chosen=[];cutDone=false;laid=false;$("fullCut").disabled=true;$("fullLay").disabled=true;$("fullShuffle").disabled=false;$("fullSpread").innerHTML="";$("fullReading").innerHTML="";$("fullStatus").textContent="Elige las cartas que representan a las personas y baraja."}
 function shufflePack(){
@@ -49,7 +60,7 @@ function layPack(){
  pack.forEach((c,i)=>{
   const el=document.createElement("article");el.className="full-card";
   if(chosen.includes(c.key))el.classList.add(c.key===chosen[0]?"sign-self":"sign-other");
-  const img=document.createElement("img");img.src="./assets/cards/"+({Oros:"oros",Copas:"copas",Espadas:"espadas",Bastos:"bastos"}[c.suit.name])+"_"+String(c.num).padStart(2,"0")+(c.suit.name==="Bastos"&&c.num===1?".svg":".webp");img.alt=cardLabel(c);
+  const img=document.createElement("img");img.src=cardImage(c);img.alt=cardLabel(c);
   const cap=document.createElement("span");cap.textContent=cardLabel(c);
   const mark=document.createElement("small");mark.textContent=c.key===chosen[0]?"Consultante":(chosen.includes(c.key)?"Otra persona":"");
   el.append(img,cap,mark);$("fullSpread").append(el);
