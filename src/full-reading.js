@@ -4,7 +4,26 @@ const $ = id => document.getElementById(id);
 const cards = suits.flatMap(s => ranks.map(([rank,num],i)=>({suit:s,rank,num,meaning:meanings[s.name][i],key:s.name+"-"+num})));
 let mode="personal", chosen=[], pack=[], cutDone=false, laid=false;
 const cardLabel = c => c.rank+" de "+c.suit.name;
-function options(){return cards.map(c=>'<option value="'+c.key+'">'+cardLabel(c)+'</option>').join("")}
+function personCards(){return cards.filter(c=>[10,11,12].includes(c.num))}
+function renderPersonChoices(){
+ const figures=personCards();
+ for(const [id,selectedId] of [["selfChoices","fullSelf"],["otherChoices","fullOther"]]){
+  const host=$(id); host.innerHTML="";
+  figures.forEach(c=>{
+   const button=document.createElement("button"); button.type="button"; button.className="person-card-option"; button.dataset.cardKey=c.key;
+   const img=document.createElement("img"); img.src=cardImage(c); img.alt=cardLabel(c);
+   const label=document.createElement("span"); label.textContent=cardLabel(c);
+   button.append(img,label);
+   const active=$(selectedId).value===c.key; button.classList.toggle("selected",active); button.setAttribute("aria-pressed",String(active));
+   button.addEventListener("click",()=>{
+    $(selectedId).value=c.key;
+    host.querySelectorAll(".person-card-option").forEach(x=>{const on=x.dataset.cardKey===c.key;x.classList.toggle("selected",on);x.setAttribute("aria-pressed",String(on));});
+    updatePreview(selectedId); reset();
+   });
+   host.append(button);
+  });
+ }
+}
 function cardImage(c){
  const suit={Oros:"oros",Copas:"copas",Espadas:"espadas",Bastos:"bastos"}[c.suit.name];
  return "./assets/cards/"+suit+"_"+String(c.num).padStart(2,"0")+(c.suit.name==="Bastos"&&c.num===1?".svg":".webp");
@@ -17,23 +36,23 @@ function updatePreview(id){
 }
 
 function init(){
- $("fullSelf").innerHTML=options(); $("fullOther").innerHTML=options();
+ $("fullSelf").innerHTML=personCards().map(c=>"<option value=\""+c.key+"\">"+cardLabel(c)+"</option>").join("");
+ $("fullOther").innerHTML=personCards().map(c=>"<option value=\""+c.key+"\">"+cardLabel(c)+"</option>").join("");
  $("fullSelf").value="Copas-1"; $("fullOther").value="Copas-12";
  document.querySelectorAll("[data-full-mode]").forEach(b=>b.addEventListener("click",()=>{
    mode=b.dataset.fullMode;
    document.querySelectorAll("[data-full-mode]").forEach(x=>x.classList.toggle("active",x===b));
    $("otherPicker").classList.toggle("hidden",mode!=="relationship");
    $("fullTopic").value=mode==="relationship"?"relacion":"general";
-   reset();
+   renderPersonChoices(); reset();
  }));
  $("fullTopic").value="general";
- updatePreview("fullSelf"); updatePreview("fullOther");
+ updatePreview("fullSelf"); updatePreview("fullOther"); renderPersonChoices();
  $("fullShuffle").onclick=shufflePack;
  $("fullCut").onclick=cutPack;
  $("fullLay").onclick=layPack;
  $("fullReset").onclick=reset;
- $("fullSelf").onchange=()=>{updatePreview("fullSelf");reset()};
- $("fullOther").onchange=()=>{updatePreview("fullOther");reset()};
+
 }
 function reset(){pack=[];chosen=[];cutDone=false;laid=false;$("fullCut").disabled=true;$("fullLay").disabled=true;$("fullShuffle").disabled=false;$("fullSpread").innerHTML="";$("fullReading").innerHTML="";$("fullStatus").textContent="Elige las cartas que representan a las personas y baraja."}
 function shufflePack(){
