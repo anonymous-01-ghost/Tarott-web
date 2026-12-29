@@ -26,12 +26,14 @@ function init(){
    $("fullTopic").value=mode==="relationship"?"relacion":"general";
    reset();
  }));
- $("fullTopic").value="general";\n updatePreview("fullSelf"); updatePreview("fullOther");
+ $("fullTopic").value="general";
+ updatePreview("fullSelf"); updatePreview("fullOther");
  $("fullShuffle").onclick=shufflePack;
  $("fullCut").onclick=cutPack;
  $("fullLay").onclick=layPack;
  $("fullReset").onclick=reset;
- $("fullSelf").onchange=()=>{updatePreview("fullSelf");reset()};\n $("fullOther").onchange=()=>{updatePreview("fullOther");reset()};
+ $("fullSelf").onchange=()=>{updatePreview("fullSelf");reset()};
+ $("fullOther").onchange=()=>{updatePreview("fullOther");reset()};
 }
 function reset(){pack=[];chosen=[];cutDone=false;laid=false;$("fullCut").disabled=true;$("fullLay").disabled=true;$("fullShuffle").disabled=false;$("fullSpread").innerHTML="";$("fullReading").innerHTML="";$("fullStatus").textContent="Elige las cartas que representan a las personas y baraja."}
 function shufflePack(){
