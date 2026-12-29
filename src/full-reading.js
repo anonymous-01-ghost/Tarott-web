@@ -27,7 +27,8 @@ function shufflePack(){
  const self=$("fullSelf").value, other=$("fullOther").value;
  if(mode==="relationship"&&self===other){$("fullStatus").textContent="Selecciona dos cartas diferentes para representar a cada persona.";return}
  chosen=[self];if(mode==="relationship")chosen.push(other);
- pack=[...cards];\n for(let i=pack.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[pack[i],pack[k]]=[pack[k],pack[i]];}
+ pack=[...cards];
+ for(let i=pack.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[pack[i],pack[k]]=[pack[k],pack[i]];}
  // Keep selected significators in the shuffled pack; their positions are revealed after the cut.
  $("fullShuffle").disabled=true;$("fullCut").disabled=false;$("fullStatus").textContent="Mazo mezclado. Ahora realiza el corte.";
 }
