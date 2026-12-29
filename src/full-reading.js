@@ -1,0 +1,80 @@
+import { suits, ranks, meanings } from "./data.js";
+
+const $ = id => document.getElementById(id);
+const cards = suits.flatMap(s => ranks.map(([rank,num],i)=>({suit:s,rank,num,meaning:meanings[s.name][i],key:s.name+"-"+num})));
+let mode="personal", chosen=[], pack=[], cutDone=false, laid=false;
+const cardLabel = c => c.rank+" de "+c.suit.name;
+function options(){return cards.map(c=>'<option value="'+c.key+'">'+cardLabel(c)+'</option>').join("")}
+function init(){
+ $("fullSelf").innerHTML=options(); $("fullOther").innerHTML=options();
+ $("fullSelf").value="Copas-1"; $("fullOther").value="Copas-12";
+ document.querySelectorAll("[data-full-mode]").forEach(b=>b.addEventListener("click",()=>{
+   mode=b.dataset.fullMode;
+   document.querySelectorAll("[data-full-mode]").forEach(x=>x.classList.toggle("active",x===b));
+   $("otherPicker").classList.toggle("hidden",mode!=="relationship");
+   $("fullTopic").value=mode==="relationship"?"relacion":"general";
+   reset();
+ }));
+ $("fullTopic").value="general";
+ $("fullShuffle").onclick=shufflePack;
+ $("fullCut").onclick=cutPack;
+ $("fullLay").onclick=layPack;
+ $("fullReset").onclick=reset;
+ $("fullSelf").onchange=reset; $("fullOther").onchange=reset;
+}
+function reset(){pack=[];chosen=[];cutDone=false;laid=false;$("fullCut").disabled=true;$("fullLay").disabled=true;$("fullShuffle").disabled=false;$("fullSpread").innerHTML="";$("fullReading").innerHTML="";$("fullStatus").textContent="Elige las cartas que representan a las personas y baraja."}
+function shufflePack(){
+ const self=$("fullSelf").value, other=$("fullOther").value;
+ if(mode==="relationship"&&self===other){$("fullStatus").textContent="Selecciona dos cartas diferentes para representar a cada persona.";return}
+ chosen=[self];if(mode==="relationship")chosen.push(other);
+ pack=[...cards].sort(()=>Math.random()-.5);
+ // Keep selected significators in the shuffled pack; their positions are revealed after the cut.
+ $("fullShuffle").disabled=true;$("fullCut").disabled=false;$("fullStatus").textContent="Mazo mezclado. Ahora realiza el corte.";
+}
+function cutPack(){
+ if(!pack.length)return;
+ const middle=Math.floor(pack.length/2);
+ const first=pack.slice(0,middle), second=pack.slice(middle);
+ // Recombine the two halves in reversed order to represent gathering the cut.
+ pack=[...second,...first];cutDone=true;$("fullCut").disabled=true;$("fullLay").disabled=false;
+ $("fullStatus").textContent="Corte realizado. Extiende ahora las 40 cartas sobre la mesa.";
+}
+function layPack(){
+ if(!cutDone)return;
+ laid=true;
+ const columns=Math.max(5,Math.min(10,Math.floor(($("fullSpread").clientWidth||900)/92)));
+ $("fullSpread").style.setProperty("--spread-cols",columns);
+ $("fullSpread").innerHTML="";
+ pack.forEach((c,i)=>{
+  const el=document.createElement("article");el.className="full-card";
+  if(chosen.includes(c.key))el.classList.add(c.key===chosen[0]?"sign-self":"sign-other");
+  const img=document.createElement("img");img.src="./assets/cards/"+({Oros:"oros",Copas:"copas",Espadas:"espadas",Bastos:"bastos"}[c.suit.name])+"_"+String(c.num).padStart(2,"0")+(c.suit.name==="Bastos"&&c.num===1?".svg":".webp");img.alt=cardLabel(c);
+  const cap=document.createElement("span");cap.textContent=cardLabel(c);
+  const mark=document.createElement("small");mark.textContent=c.key===chosen[0]?"Consultante":(chosen.includes(c.key)?"Otra persona":"");
+  el.append(img,cap,mark);$("fullSpread").append(el);
+ });
+ $("fullLay").disabled=true;$("fullStatus").textContent="Las 40 cartas están extendidas. Consulta la interpretación por zonas.";
+ readSpread();
+}
+function readSpread(){
+ const idx=chosen.map(k=>pack.findIndex(c=>c.key===k));
+ const nearby=i=>pack.slice(Math.max(0,i-2),Math.min(pack.length,i+3));
+ const describe=(title,i)=>{
+  const c=pack[i], around=nearby(i), names=around.filter(x=>x.key!==c.key).map(cardLabel).join(", ");
+  return "<article><h3>"+title+" · "+cardLabel(c)+"</h3><p>"+c.meaning+"</p><p><b>Cartas cercanas:</b> "+(names||"No hay cartas a ambos lados en este extremo")+". La lectura tradicional considera estas cartas como matices del asunto principal; no son pruebas de pensamientos secretos ni de intenciones reales.</p></article>";
+ };
+ let html="";
+ html+=describe("Carta del consultante",idx[0]);
+ if(mode==="relationship"){
+  html+=describe("Carta de la otra persona",idx[1]);
+  const distance=Math.abs(idx[0]-idx[1]);
+  html+="<article><h3>Vínculo entre ambas cartas</h3><p>"+(distance<=3?"Las cartas aparecen próximas en la mesa: simbólicamente, el vínculo ocupa un lugar central en la consulta y conviene leer en conjunto sus cartas vecinas.":distance>=12?"Las cartas aparecen separadas: la lectura puede representar ritmos, prioridades o circunstancias distintas entre ambas personas.":"La distancia es intermedia: hay elementos compartidos y otros que necesitan aclararse.")+"</p><p>Para preguntas sobre amor, terceras personas o intenciones, esta lectura ofrece temas para reflexionar y conversar; no puede confirmar infidelidad, sentimientos ni deseos de causar daño.</p></article>";
+ }
+ const suitsCount={};pack.forEach(c=>suitsCount[c.suit.name]=(suitsCount[c.suit.name]||0)+1);
+ const dominant=Object.entries(suitsCount).sort((a,b)=>b[1]-a[1])[0][0];
+ const topics={Oros:"dinero, trabajo, bienes y estabilidad",Copas:"amor, familia, vínculos y emociones",Espadas:"preocupaciones, desacuerdos, decisiones y límites",Bastos:"esfuerzo, proyectos, actividad y cambios"};
+ html+="<article><h3>Panorama general de las 40 cartas</h3><p>El palo más repetido es "+dominant+": "+topics[dominant]+". En una lectura personal, este tema toma protagonismo. Observa también las cartas que rodean a la carta del consultante para explorar apoyos, dificultades y posibles caminos de solución.</p></article>";
+ html+="<p class='full-note'>Lectura simbólica inspirada en la cartomancia tradicional española. No predice hechos con certeza ni permite identificar enemigos, confirmar envidias o conocer pensamientos privados. Contrasta cualquier preocupación con hechos y conversaciones reales.</p>";
+ $("fullReading").innerHTML=html;
+}
+init();
