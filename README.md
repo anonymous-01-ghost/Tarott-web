@@ -1,16 +1,36 @@
-# Tarot — Baraja Española
+# Tarot · Baraja Española
 
-Sitio web estático en español para una lectura simbólica con la baraja española de 40 cartas.
+Aplicación web estática modular para lecturas simbólicas con la baraja española de 40 cartas.
 
-## Desarrollo
+## Arquitectura
 
-- Archivo principal: `index.html`
-- Tiradas: 1, 3, 5 y 7 cartas.
-- Barajado y selección interactiva de cartas.
-- Revelado individual o completo y síntesis de la tirada.
+```text
+Tarott-web/
+├── index.html
+├── assets/
+│   └── css/
+│       └── main.css
+├── src/
+│   ├── app.js
+│   └── data.js
+└── README.md
+```
+
+## Funciones
+
+- Tiradas de 1, 3, 5 y 7 cartas.
+- Barajado aleatorio y selección individual.
+- Cartas invertidas opcionales.
+- Revelado individual o completo.
+- Interpretación por posición y síntesis.
+- Diseño adaptable a móviles y escritorio.
+
+## Ejecución local
+
+Servir la carpeta raíz mediante un servidor HTTP estático. Los módulos JavaScript ES requieren HTTP y no deben abrirse directamente mediante `file://`.
 
 ## Publicación
 
-El sitio está preparado como web estática. El Worker `tarot` de Cloudflare requiere acceso a la cuenta `Web-tarot` para completar el despliegue.
+El Worker `tarot` sirve la página y sus recursos estáticos en rutas independientes. No depende de acceso público al repositorio GitHub.
 
-La lectura es una herramienta de reflexión y entretenimiento, no una predicción garantizada.
+La cartomancia se presenta como reflexión simbólica y entretenimiento, no como predicción garantizada.
