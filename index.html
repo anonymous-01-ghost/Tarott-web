@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#160910"><meta name="description" content="Lectura interactiva de la Baraja Española de 40 cartas: tiradas y lectura completa en mesa.">
 <title>Oráculo de la Baraja Española</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/main.css?v=20261229-4"></head>
+<link rel="stylesheet" href="/assets/css/main.css?v=20261229-5"></head>
 <body><main>
 <header><span class="eyebrow">✦ Baraja Española · 40 cartas ✦</span><h1>Oráculo de la Baraja Española</h1><p>Lecturas tradicionales con los cuatro palos: Oros, Copas, Espadas y Bastos. Elige una tirada breve o realiza una lectura completa de mesa.</p></header>
 <section class="panel"><p class="muted" style="text-align:center">Tiradas breves</p><div class="choices" id="choices">
@@ -20,8 +20,8 @@
 <div class="person-selection">
 <h3>Selecciona las cartas de las personas</h3>
 <div class="full-form">
-<div class="person-choice"><label for="fullSelf">Tu carta · Consultante</label><select id="fullSelf"></select><div class="card-preview"><img id="selfPreviewImage" alt="Vista previa de tu carta"><strong id="selfPreviewName"></strong><small>Esta es tu carta elegida</small></div></div>
-<div id="otherPicker" class="person-choice hidden"><label for="fullOther">Carta de la otra persona</label><select id="fullOther"></select><div class="card-preview other-preview"><img id="otherPreviewImage" alt="Vista previa de la carta de la otra persona"><strong id="otherPreviewName"></strong><small>Esta representa a la otra persona</small></div></div>
+<div class="person-choice"><label>Elige tu carta · Consultante</label><select id="fullSelf" class="visually-hidden-select" aria-hidden="true" tabindex="-1"></select><div id="selfChoices" class="person-card-grid" aria-label="Cartas de persona para el consultante"></div></div>
+<div id="otherPicker" class="person-choice hidden"><label>Elige la carta de la otra persona</label><select id="fullOther" class="visually-hidden-select" aria-hidden="true" tabindex="-1"></select><div id="otherChoices" class="person-card-grid" aria-label="Cartas de persona para la otra persona"></div></div>
 </div></div>
 <div class="full-topic-choice"><label for="fullTopic">Tema de la lectura</label><select id="fullTopic"><option value="general">Lectura general</option><option value="relacion">Amor y relaciones</option><option value="dinero">Dinero y trabajo</option><option value="problemas">Problemas y soluciones</option><option value="entorno">Personas del entorno</option><option value="futuro">Camino y futuro</option></select></div>
 <p class="muted" id="fullStatus">Elige las cartas que representan a las personas y baraja.</p>
@@ -32,4 +32,4 @@
 <footer>La cartomancia con Baraja Española se ofrece con fines de reflexión simbólica y entretenimiento.</footer>
 </main>
 <script type="module" src="/src/app.js?v=20261229-3"></script>
-<script type="module" src="/src/full-reading.js?v=20261229-2"></script></body></html>
+<script type="module" src="/src/full-reading.js?v=20261229-3"></script></body></html>
