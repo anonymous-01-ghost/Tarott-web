@@ -1,4 +1,4 @@
-import { suits, ranks, positions, advice } from "./src/data.js";
+import { suits, ranks, positions, advice } from "./data.js";
 
 let n=3,deck=[],picked=[],ready=false;
 const $=id=>document.getElementById(id);
