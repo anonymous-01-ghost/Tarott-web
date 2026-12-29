@@ -18,7 +18,7 @@ function renderPersonChoices(){
    button.addEventListener("click",()=>{
     $(selectedId).value=c.key;
     host.querySelectorAll(".person-card-option").forEach(x=>{const on=x.dataset.cardKey===c.key;x.classList.toggle("selected",on);x.setAttribute("aria-pressed",String(on));});
-    updatePreview(selectedId); reset();
+    reset();
    });
    host.append(button);
   });
@@ -28,17 +28,11 @@ function cardImage(c){
  const suit={Oros:"oros",Copas:"copas",Espadas:"espadas",Bastos:"bastos"}[c.suit.name];
  return "./assets/cards/"+suit+"_"+String(c.num).padStart(2,"0")+(c.suit.name==="Bastos"&&c.num===1?".svg":".webp");
 }
-function updatePreview(id){
- const c=cards.find(x=>x.key===$(id).value); if(!c)return;
- const prefix=id==="fullSelf"?"self":"other";
- const img=$(prefix+"PreviewImage"); img.src=cardImage(c); img.alt=cardLabel(c);
- $(prefix+"PreviewName").textContent=cardLabel(c);
-}
 
 function init(){
  $("fullSelf").innerHTML=personCards().map(c=>"<option value=\""+c.key+"\">"+cardLabel(c)+"</option>").join("");
  $("fullOther").innerHTML=personCards().map(c=>"<option value=\""+c.key+"\">"+cardLabel(c)+"</option>").join("");
- $("fullSelf").value="Copas-1"; $("fullOther").value="Copas-12";
+ $("fullSelf").value="Copas-10"; $("fullOther").value="Copas-12";
  document.querySelectorAll("[data-full-mode]").forEach(b=>b.addEventListener("click",()=>{
    mode=b.dataset.fullMode;
    document.querySelectorAll("[data-full-mode]").forEach(x=>x.classList.toggle("active",x===b));
@@ -47,7 +41,7 @@ function init(){
    renderPersonChoices(); reset();
  }));
  $("fullTopic").value="general";
- updatePreview("fullSelf"); updatePreview("fullOther"); renderPersonChoices();
+ renderPersonChoices();
  $("fullShuffle").onclick=shufflePack;
  $("fullCut").onclick=cutPack;
  $("fullLay").onclick=layPack;
